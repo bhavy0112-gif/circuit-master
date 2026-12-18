@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091321">
+<title>Circuit Master 0.3 — Learn • Play • Level Up</title>
+<style>
+.extras-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.extra-card{padding:18px}.extra-card.wide{grid-column:1/-1}.achievement-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.achievement{border:1px solid #3a5674;background:#10243a;border-radius:12px;padding:10px 12px;font-size:13px}.achievement.locked{opacity:.4;filter:grayscale(1)}.achievement b{display:block;color:var(--gold)}
+@media(max-width:720px){.extras-grid{grid-template-columns:1fr}.extra-card.wide{grid-column:auto}}
+:root{--bg:#091321;--panel:#111f33;--panel2:#182b43;--line:#2b4260;--ink:#eef6ff;--muted:#a9bbd0;--cyan:#4de1ed;--blue:#79aaff;--green:#61dfa5;--gold:#ffd36e;--red:#ff7d8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#23436a 0,#0b1728 48%,#07101c 100%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 17px;font-weight:750;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.09);transform:translateY(-1px)}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:1080px;margin:auto;padding:20px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111c;font-size:27px;font-weight:950;box-shadow:0 7px 24px #4de1ed33}.brand h1{font-size:clamp(22px,4vw,31px);margin:0;letter-spacing:-.7px}.tag{font-size:12px;color:var(--muted)}.version{border:1px solid #35516e;background:#14243a;color:var(--cyan);padding:7px 11px;border-radius:99px;font-size:12px;white-space:nowrap}
+.panel{background:linear-gradient(145deg,#14243aee,#0f1c2eee);border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,27px);box-shadow:0 18px 50px #0004}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;padding:clamp(20px,4vw,36px)}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-1.5px;margin:9px 0}.hero p,.muted{color:var(--muted)}.hero-art{min-height:205px;border:1px solid #31516c;border-radius:20px;background:radial-gradient(circle at 50% 45%,#1f5b6c66,transparent 55%),linear-gradient(135deg,#142b46,#0b1729);display:grid;place-items:center;position:relative;overflow:hidden}.chip{width:145px;height:145px;border-radius:28px;border:2px solid #4de1edaa;background:linear-gradient(145deg,#244a67,#10243a);box-shadow:0 0 45px #4de1ed33,inset 0 0 24px #4de1ed22;display:grid;place-items:center;font-size:68px;position:relative}.chip:before,.chip:after{content:"";position:absolute;inset:-15px;border:1px dashed #4de1ed55;border-radius:36px;animation:spin 18s linear infinite}.chip:after{inset:-29px;border-color:#79aaff44;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.primary{background:linear-gradient(100deg,var(--cyan),#83b4ff);color:#07131f}.secondary{background:#213853;color:var(--ink);border:1px solid #3b5878}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}.subject-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:17px 0}.subject{background:#14263d;border:1px solid #2d4664;color:var(--ink);padding:15px 10px;text-align:left;border-radius:16px;min-height:115px}.subject.selected{border-color:var(--cyan);background:linear-gradient(145deg,#164052,#18334d);box-shadow:inset 0 0 0 1px #4de1ed55}.subject .emoji{font-size:26px;display:block;margin-bottom:7px}.subject b{display:block;font-size:14px}.subject small{color:var(--muted);font-size:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#0d1a2b;border:1px solid #2a405d;border-radius:12px;padding:7px 11px;color:var(--muted);font-size:12px}.stat strong{color:var(--ink);font-size:16px;margin-left:5px}.section-title{font-size:20px;margin:0 0 4px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.level{background:#12243a;border:1px solid #304967;border-radius:15px;padding:14px}.level b{display:block}.level small{color:var(--muted)}.level.active{border-color:var(--cyan);background:#16354a}.level.locked{opacity:.45}
+.progress{height:8px;border-radius:20px;background:#293e58;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.question{font-size:clamp(21px,3.4vw,29px);line-height:1.22;font-weight:800;margin:12px 0 19px}.qmeta{color:var(--muted);font-size:13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{width:100%;text-align:left;background:#192d46;color:var(--ink);border:1px solid #35506e;padding:15px;border-radius:14px;min-height:58px}.answer:disabled{cursor:default;opacity:1}.answer.correct{background:#153e38;border-color:var(--green)}.answer.wrong{background:#442631;border-color:var(--red)}.feedback{margin-top:16px;padding:15px;border-radius:14px;background:#12352f;border:1px solid #347b68;color:#e0fff2}.feedback.bad{background:#3c222c;border-color:#814653;color:#ffe8eb}.feedback b{display:block;margin-bottom:4px}.tip{color:#c5d5e8;font-size:13px;margin-top:7px}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}.center{text-align:center}.score{font-size:clamp(48px,10vw,74px);font-weight:950;color:var(--cyan);line-height:1.15}.badge{display:inline-block;border:1px solid #49617e;border-radius:99px;padding:5px 10px;color:var(--gold);font-size:12px;margin:4px}.review{display:grid;gap:9px;margin-top:18px;text-align:left}.review article{background:#102036;border:1px solid #2b4260;border-radius:13px;padding:12px}.review small{color:var(--muted)}.footer{text-align:center;color:#8195ad;font-size:12px;margin-top:18px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:160px}.chip{width:115px;height:115px;font-size:52px}.subject-grid{grid-template-columns:repeat(2,1fr)}.subject:last-child{grid-column:span 2}.answers{grid-template-columns:1fr}.levels{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div class="brand"><div class="logo">⚡</div><div><h1>Circuit Master</h1><div class="tag">Learn • Play • Level Up</div></div></div>
+ <div class="version">VERSION 0.3 · WEB BETA</div>
+</header>
+
+<section id="home">
+ <div class="panel hero">
+  <div><div class="eyebrow">Your learning adventure starts here</div><h2>Turn knowledge<br>into superpowers.</h2><p>Explore five subjects, earn XP, unlock levels and understand every answer. Built for school and college learners.</p>
+   <div class="stats"><div class="stat">5 subjects</div><div class="stat">3 levels per subject</div><div class="stat">50+ learning questions</div></div>
+  </div>
+  <div class="hero-art"><div class="chip" aria-label="Volt robot mascot">🤖<div style="font-size:13px;color:var(--cyan);font-weight:800;margin-top:-18px">VOLT</div></div></div>
+ </div>
+ <div style="margin-top:25px">
+  <div class="row"><div><div class="eyebrow">Choose your learning path</div><h2 class="section-title">Select a subject</h2><div class="muted" style="font-size:13px">Pick a subject to see its levels and start a challenge.</div></div><div class="stat">Best streak <strong id="bestStreak">0</strong></div></div>
+  <div class="subject-grid" id="subjects"></div>
+ </div>
+ <div class="panel">
+  <div class="row"><div><div class="eyebrow">Your journey</div><h2 class="section-title" id="selectedTitle">Electronics levels</h2><div class="muted" style="font-size:13px">Complete a level to earn XP and unlock the next one.</div></div><div class="stats"><div class="stat">Total XP<strong id="totalXP">0</strong></div><div class="stat">Completed<strong id="completed">0</strong></div></div></div>
+  <div class="levels" id="levels"></div>
+  <button class="primary" id="startBtn" onclick="startLevel()">Start selected level →</button>
+ </div>
+ <div class="extras-grid">
+  <div class="panel extra-card"><div class="eyebrow">Daily mission</div><h2 class="section-title">Volt’s Daily Challenge ⚡</h2><p class="muted" id="dailyText">A fresh challenge every day. Earn bonus XP for completing it.</p><button class="primary" id="dailyBtn" onclick="startDaily()">Start daily challenge →</button></div>
+  <div class="panel extra-card"><div class="eyebrow">Player profile</div><h2 class="section-title">Your progress</h2><label for="playerName" class="muted">Player name</label><input id="playerName" maxlength="22" placeholder="Enter your name" style="display:block;width:100%;margin:7px 0 12px;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1a2b;color:var(--ink)"><div class="stats"><div class="stat">Levels cleared<strong id="statLevels">0</strong></div><div class="stat">Total XP<strong id="statXP">0</strong></div></div></div>
+  <div class="panel extra-card wide"><div class="row"><div><div class="eyebrow">Achievements</div><h2 class="section-title">Trophies earned</h2></div><div class="stat">Badges<strong id="badgeCount">0/5</strong></div></div><div id="achievements" class="achievement-list"></div></div>
+  <div class="panel extra-card"><div class="eyebrow">Game settings</div><h2 class="section-title">Sound effects</h2><p class="muted">Toggle short sounds for correct and incorrect answers.</p><button class="secondary" id="soundBtn" onclick="toggleSound()">🔊 Sound: On</button></div>
+ </div>
+</section>
+
+<section id="play" class="panel hidden">
+ <div class="row"><div><div class="eyebrow" id="subjectLabel">Electronics</div><div class="qmeta" id="levelLabel">Level 1 · Starter</div></div><div class="stats"><div class="stat">XP<strong id="xp">0</strong></div><div class="stat">Streak<strong id="streak">0</strong></div><div class="stat">Lives<strong id="lives">♥♥♥</strong></div></div></div>
+ <div class="progress"><div class="bar" id="progress"></div></div>
+ <div class="row"><div class="qmeta" id="counter">Question 1 of 5</div><div class="qmeta" id="difficulty">STARTER</div></div>
+ <div class="question" id="question"></div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+ <div class="actions"><button class="quiet" onclick="leaveLevel()">← Exit level</button><button id="nextBtn" class="primary" disabled onclick="nextQuestion()">Continue →</button></div>
+</section>
+
+<section id="finish" class="panel center hidden">
+ <div style="font-size:52px" id="finishIcon">🏆</div><div class="eyebrow">Challenge report</div><h2 class="section-title" id="finishTitle">Level complete!</h2><div class="score" id="finishXP">+0 XP</div><p class="muted" id="finishText"></p>
+ <div class="stats" style="justify-content:center"><div class="stat">Correct<strong id="finishCorrect">0/5</strong></div><div class="stat">Accuracy<strong id="finishAccuracy">0%</strong></div><div class="stat">Best streak<strong id="finishStreak">0</strong></div></div>
+ <div id="finishReview" class="review"></div>
+ <div class="actions" style="justify-content:center"><button class="secondary" onclick="goHome()">Subject menu</button><button class="primary" id="replayBtn" onclick="replayLevel()">Play again ↻</button></div>
+</section>
+<footer class="footer">Circuit Master 0.3 · Web beta · Progress is saved locally on this device. Created for curious minds.</footer>
+</main>
+<script>
+const BANK={
+"Electronics":[
+{q:"What is the SI unit of electric current?",o:["Volt","Ampere","Ohm","Watt"],a:1,e:"Current is measured in amperes (A). Voltage is measured in volts and resistance in ohms.",tip:"Remember: an ammeter measures current."},
+{q:"Which component is commonly placed in series with an LED to limit current?",o:["Resistor","Capacitor","Transformer","Relay"],a:0,e:"A suitable series resistor limits LED current and helps prevent damage.",tip:"Use Ohm's law to calculate a suitable resistor."},
+{q:"What does a capacitor store?",o:["Only magnetic flux","Electric charge and energy in an electric field","Mechanical force","Light"],a:1,e:"A capacitor stores charge and energy in the electric field between its plates.",tip:"Capacitance is measured in farads (F)."},
+{q:"What is the unit of electrical resistance?",o:["Farad","Henry","Ohm","Tesla"],a:2,e:"Resistance is measured in ohms (Ω).",tip:"The symbol for resistance is R."},
+{q:"According to Ohm's law, voltage is:",o:["I ÷ R","I × R","R ÷ I","I + R"],a:1,e:"Ohm's law is V = I × R.",tip:"If I = 2 A and R = 5 Ω, V = 10 V."},
+{q:"Which component mainly allows current in one direction?",o:["Diode","Resistor","Inductor","Fuse"],a:0,e:"A diode conducts in forward bias and blocks most current in reverse bias within its ratings.",tip:"LED stands for light-emitting diode."},
+{q:"A voltmeter is connected in:",o:["Series","Parallel","A short circuit","Either way, always"],a:1,e:"A voltmeter measures potential difference across a component, so it is connected in parallel.",tip:"An ideal voltmeter has very high resistance."},
+{q:"In a series circuit, which quantity is the same through every component?",o:["Voltage","Current","Resistance","Power"],a:1,e:"The same current flows through every element in one series path.",tip:"Supply voltage is shared across series components."},
+{q:"Which device can act as an electronic switch and amplifier?",o:["Transistor","Fuse","Battery","Connector"],a:0,e:"Transistors are widely used for switching and amplification.",tip:"A BJT has emitter, base and collector terminals."},
+{q:"Two resistors of 2 Ω and 3 Ω are connected in series. Total resistance?",o:["1 Ω","5 Ω","6 Ω","0.5 Ω"],a:1,e:"Series resistances add: 2 + 3 = 5 Ω.",tip:"For parallel resistors, the equivalent resistance is lower than the smallest branch resistance."}
+],
+"Science":[
+{q:"What is the approximate speed of light in vacuum?",o:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","300 m/s"],a:1,e:"Light travels at approximately 3 × 10⁸ metres per second in vacuum.",tip:"This is commonly represented by c."},
+{q:"Which part of a plant cell carries out photosynthesis?",o:["Nucleus","Chloroplast","Mitochondrion","Ribosome"],a:1,e:"Chloroplasts contain chlorophyll, which absorbs light energy for photosynthesis.",tip:"Photosynthesis uses light, water and carbon dioxide."},
+{q:"What is the chemical symbol for sodium?",o:["So","S","Na","N"],a:2,e:"Sodium's symbol is Na, from the Latin name natrium.",tip:"Its atomic number is 11."},
+{q:"Which force pulls objects toward Earth?",o:["Friction","Gravity","Magnetism only","Buoyancy"],a:1,e:"Gravity is the attractive force between masses; Earth's gravity pulls objects toward its centre.",tip:"Near Earth's surface, g is about 9.8 m/s²."},
+{q:"Which state of matter has a fixed volume but no fixed shape?",o:["Solid","Liquid","Gas","Plasma only"],a:1,e:"A liquid keeps a nearly fixed volume but takes the shape of its container.",tip:"Particles in a liquid can move past one another."},
+{q:"What is the pH of a neutral solution at about 25°C?",o:["0","7","10","14"],a:1,e:"A neutral aqueous solution has pH 7 at about 25°C.",tip:"Values below 7 are acidic; above 7 are basic."},
+{q:"Which organelle is often called the cell's powerhouse?",o:["Nucleus","Mitochondrion","Golgi body","Cell wall"],a:1,e:"Mitochondria produce much of a cell's usable ATP through cellular respiration.",tip:"ATP is a key energy-carrying molecule."},
+{q:"Sound cannot travel through:",o:["Water","Steel","Vacuum","Air"],a:2,e:"Sound is a mechanical wave and requires a medium; it cannot travel through a vacuum.",tip:"Light is an electromagnetic wave and can travel through vacuum."},
+{q:"Which gas do humans mainly breathe in for cellular respiration?",o:["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"],a:1,e:"Oxygen is used in aerobic cellular respiration to help release energy from food.",tip:"Exhaled air still contains some oxygen."},
+{q:"The SI unit of force is:",o:["Joule","Pascal","Newton","Watt"],a:2,e:"Force is measured in newtons (N). One newton is one kg·m/s².",tip:"F = m × a."}
+],
+"Mathematics":[
+{q:"What is 15% of 200?",o:["15","20","30","45"],a:2,e:"15% of 200 = 0.15 × 200 = 30.",tip:"Convert a percentage to a decimal by dividing by 100."},
+{q:"Solve: 3x = 21.",o:["6","7","8","9"],a:1,e:"Divide both sides by 3: x = 21 ÷ 3 = 7.",tip:"Do the same operation to both sides of an equation."},
+{q:"What is the area of a rectangle with length 8 cm and width 5 cm?",o:["13 cm²","26 cm²","40 cm²","80 cm²"],a:2,e:"Area = length × width = 8 × 5 = 40 cm².",tip:"Area is measured in square units."},
+{q:"What is √144?",o:["10","11","12","14"],a:2,e:"12 × 12 = 144, so √144 = 12.",tip:"A square root reverses squaring."},
+{q:"What is the value of π approximately?",o:["2.14","3.14","4.13","1.41"],a:1,e:"π is approximately 3.14159 and is the ratio of a circle's circumference to its diameter.",tip:"Use the more precise value when a problem requires it."},
+{q:"A fair coin is tossed. What is the probability of heads?",o:["0","1/4","1/2","1"],a:2,e:"There are two equally likely outcomes, so P(heads) = 1/2.",tip:"Probability = favourable outcomes ÷ total equally likely outcomes."},
+{q:"What is the gradient of y = 4x + 2?",o:["2","4","6","−4"],a:1,e:"In y = mx + c, m is the gradient. Here m = 4.",tip:"The constant term is the y-intercept."},
+{q:"What is 2⁵?",o:["10","16","25","32"],a:3,e:"2⁵ = 2 × 2 × 2 × 2 × 2 = 32.",tip:"An exponent tells how many times the base is multiplied by itself."},
+{q:"The sum of angles in a triangle is:",o:["90°","180°","270°","360°"],a:1,e:"The interior angles of a Euclidean triangle add up to 180°.",tip:"Use this to find a missing angle."},
+{q:"Simplify the ratio 12:18.",o:["2:3","3:2","4:9","6:9"],a:0,e:"Divide both terms by their greatest common divisor, 6: 12:18 = 2:3.",tip:"A ratio is simplified by dividing each term by the same factor."}
+],
+"Computer Programming":[
+{q:"Which of these is a programming language?",o:["HTML only","Python","JPEG","Wi-Fi"],a:1,e:"Python is a general-purpose programming language used in automation, data science, AI and more.",tip:"HTML is a markup language used to structure web pages."},
+{q:"What is a variable used for?",o:["Store a value","Cool the CPU","Connect to Wi-Fi","Draw only"],a:0,e:"A variable is a named place in a program that refers to a value.",tip:"Example in Python: score = 10."},
+{q:"Which Python symbol starts a single-line comment?",o:["//","#","<!--","**"],a:1,e:"Python uses # for a single-line comment.",tip:"Comments help explain code and are ignored by the interpreter."},
+{q:"What does a loop do?",o:["Repeats instructions","Deletes the program","Only prints images","Turns code into hardware"],a:0,e:"Loops repeat a block of code while a condition holds or for each item in a sequence.",tip:"Python has for loops and while loops."},
+{q:"Which data type represents True or False?",o:["String","Boolean","Float","List"],a:1,e:"A Boolean value is either True or False.",tip:"Booleans are useful in conditions."},
+{q:"What is the output of Python: print(2 + 3 * 4)?",o:["20","14","24","9"],a:1,e:"Multiplication comes before addition: 2 + 12 = 14.",tip:"Remember operator precedence."},
+{q:"Which structure stores an ordered collection that can be changed in Python?",o:["Tuple","List","Integer","Boolean"],a:1,e:"A Python list is ordered and mutable, meaning its contents can be changed.",tip:"Example: parts = ['LED', 'resistor']."},
+{q:"What does debugging mean?",o:["Finding and fixing errors","Making a screen brighter","Compressing a file","Writing a password"],a:0,e:"Debugging is the process of identifying, understanding and fixing defects in a program.",tip:"Read error messages carefully and test small changes."},
+{q:"Which statement makes a decision in Python?",o:["if","repeat","define","select"],a:0,e:"An if statement runs a block when its condition is true.",tip:"An if can be paired with elif and else."},
+{q:"What is an algorithm?",o:["A step-by-step method to solve a problem","A computer monitor","A type of battery","A programming font"],a:0,e:"An algorithm is a finite, well-defined sequence of steps for solving a problem.",tip:"Plan the steps before writing code."}
+],
+"Artificial Intelligence":[
+{q:"What is Artificial Intelligence?",o:["Only faster internet","Machines performing tasks that typically require human-like intelligence","A type of battery","A computer screen"],a:1,e:"AI refers to systems that perform tasks such as recognizing patterns, understanding language or making predictions.",tip:"AI is a broad field; machine learning is one approach within it."},
+{q:"Machine learning systems commonly learn from:",o:["Data","Only paint","Random guesses forever","A keyboard alone"],a:0,e:"Machine learning algorithms use data to identify patterns and build models.",tip:"Good, representative data matters."},
+{q:"Which is an example of computer vision?",o:["Recognizing objects in an image","Playing a sound file","Charging a phone","Formatting a disk"],a:0,e:"Computer vision helps computers interpret images and video, for example identifying objects.",tip:"It is used in quality inspection and driver-assistance systems."},
+{q:"What does a chatbot primarily process to understand a user's written question?",o:["Natural language","Only electrical current","Room temperature","Screen brightness"],a:0,e:"Natural Language Processing (NLP) helps computers process and generate human language.",tip:"Modern chatbots often use large language models."},
+{q:"What is training data?",o:["Examples used to teach a model patterns","A phone charger","A final app icon","A computer case"],a:0,e:"Training data is the set of examples a model learns from during training.",tip:"Separate test data helps evaluate performance on unseen examples."},
+{q:"What is a neural network loosely inspired by?",o:["The human brain's connected neurons","A road map","A water pump","A battery pack"],a:0,e:"Artificial neural networks are mathematical models inspired in a simplified way by networks of biological neurons.",tip:"They are made of connected computational units."},
+{q:"Which statement about generative AI is correct?",o:["It can create new text, images or audio","It only stores files","It cannot produce language","It is the same as a search engine"],a:0,e:"Generative AI models can create content such as text, images, audio or code based on learned patterns.",tip:"Generated output can still contain mistakes; verify important facts."},
+{q:"Why should AI outputs be checked?",o:["AI can make errors or reflect bias","AI is always correct","Checking makes the computer faster","AI never uses data"],a:0,e:"AI systems can produce inaccurate or biased results, so human review and verification are important.",tip:"Use reliable sources for high-stakes decisions."},
+{q:"What is an AI model?",o:["A learned computational system that maps inputs to outputs","A physical toy only","A type of cable","A screen protector"],a:0,e:"An AI model is a computational system trained or configured to produce outputs from inputs.",tip:"A model might classify an image or predict a value."},
+{q:"What does 'prompt' mean when using a generative AI tool?",o:["The instruction or input given to the model","The computer's battery","A graphics card fan","A file extension"],a:0,e:"A prompt is the text or other input that guides a generative AI model's response.",tip:"Clear context and specific instructions usually improve results."}
+]};
+const ICONS={"Electronics":"🔌","Science":"🧪","Mathematics":"📐","Computer Programming":"💻","Artificial Intelligence":"🤖"};
+const DESCS={"Electronics":"Circuits & components","Science":"Explore the world","Mathematics":"Numbers & logic","Computer Programming":"Think in code","Artificial Intelligence":"Build intelligent systems"};
+const LEVELS=[{name:"Starter",desc:"Core concepts · Questions 1–3",start:0,end:3},{name:"Explorer",desc:"Build understanding · Questions 4–6",start:3,end:6},{name:"Master",desc:"Apply your knowledge · Questions 7–10",start:6,end:10}];
+let subject="Electronics",level=0,deck=[],pos=0,xp=0,streak=0,best=0,lives=3,correct=0,answered=false,earned=0,review=[];
+let selected={};
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("cm03")||localStorage.getItem("cm02")||"{}")}catch(e){saved={}}
+function persist(){try{localStorage.setItem("cm03",JSON.stringify(saved))}catch(e){}}
+function getDone(s,l){return !!(saved.done&&saved.done[s]&&saved.done[s][l])}
+function getXP(){return saved.xp||0}
+function updateStats(){document.getElementById("totalXP").textContent=getXP();let n=0;Object.values(saved.done||{}).forEach(a=>n+=a.filter(Boolean).length);document.getElementById("completed").textContent=n;document.getElementById("bestStreak").textContent=saved.best||0;document.getElementById("statLevels").textContent=n;document.getElementById("statXP").textContent=getXP();renderAchievements();}
+let dailyMode=false,soundOn=true;
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function renderAchievements(){let n=0;Object.values(saved.done||{}).forEach(a=>n+=a.filter(Boolean).length);let defs=[['First Spark','Complete your first level',n>=1],['Rising Current','Earn 100 XP',getXP()>=100],['Circuit Explorer','Complete 5 levels',n>=5],['Hot Streak','Reach a 5-answer streak',(saved.best||0)>=5],['Knowledge Core','Complete all 15 levels',n>=15]];document.getElementById('achievements').innerHTML=defs.map(x=>`<div class="achievement ${x[2]?'':'locked'}"><b>${x[2]?'🏅':'🔒'} ${x[0]}</b>${x[1]}</div>`).join('');document.getElementById('badgeCount').textContent=defs.filter(x=>x[2]).length+'/5';let done=saved.dailyDone===todayKey();document.getElementById('dailyBtn').disabled=done;document.getElementById('dailyBtn').textContent=done?'✓ Daily challenge completed':'Start daily challenge →';document.getElementById('dailyText').textContent=done?'You have completed today’s mission. Come back tomorrow!':'Complete a short challenge today to earn 20 bonus XP.';document.getElementById('playerName').value=saved.playerName||'';document.getElementById('soundBtn').textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off';}
+function startDaily(){if(saved.dailyDone===todayKey())return;let names=Object.keys(BANK),idx=(new Date().getFullYear()*372+(new Date().getMonth()+1)*31+new Date().getDate())%names.length;subject=names[idx];level=0;dailyMode=true;startLevel();}
+function toggleSound(){soundOn=!soundOn;renderAchievements()}
+function beep(ok){if(!soundOn)return;try{let c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:220;g.gain.value=.045;o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close()}catch(e){}}
+
+function renderHome(){
+ const root=document.getElementById("subjects");root.innerHTML="";
+ Object.keys(BANK).forEach(s=>{let b=document.createElement("button");b.className="subject"+(subject===s?" selected":"");b.innerHTML=`<span class="emoji">${ICONS[s]}</span><b>${s}</b><small>${DESCS[s]}</small>`;b.onclick=()=>{subject=s;renderHome()};root.appendChild(b)});
+ document.getElementById("selectedTitle").textContent=subject+" levels";
+ const lr=document.getElementById("levels");lr.innerHTML="";
+ LEVELS.forEach((l,i)=>{let unlocked=i===0||getDone(subject,i-1),done=getDone(subject,i),b=document.createElement("div");b.className="level"+(i===level?" active":"")+(unlocked?"":" locked");b.innerHTML=`<div class="row"><b>${["①","②","③"][i]} ${l.name}</b><span>${done?"✓":unlocked?"🔓":"🔒"}</span></div><small>${l.desc}</small><div class="small" style="margin-top:7px">${done?"Completed":unlocked?"Ready to play":"Complete previous level"}</div>`;b.style.cursor=unlocked?"pointer":"not-allowed";b.onclick=()=>{if(unlocked){level=i;renderHome()}};lr.appendChild(b)});
+ let unlocked=level===0||getDone(subject,level-1);document.getElementById("startBtn").disabled=!unlocked;document.getElementById("startBtn").style.opacity=unlocked?1:.5;updateStats();
+}
+function show(id){["home","play","finish"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function startLevel(){if(!dailyMode)dailyMode=false;let l=LEVELS[level];deck=BANK[subject].slice(l.start,l.end).map((q,i)=>({...q,original:l.start+i}));pos=0;xp=0;streak=0;best=0;lives=3;correct=0;earned=0;review=[];show("play");renderQuestion()}
+function renderQuestion(){let q=deck[pos];answered=false;document.getElementById("subjectLabel").textContent=ICONS[subject]+" "+subject;document.getElementById("levelLabel").textContent=`Level ${level+1} · ${LEVELS[level].name}`;document.getElementById("xp").textContent=xp;document.getElementById("streak").textContent=streak;document.getElementById("lives").textContent="♥".repeat(lives)+"♡".repeat(3-lives);document.getElementById("counter").textContent=`Question ${pos+1} of ${deck.length}`;document.getElementById("difficulty").textContent=LEVELS[level].name.toUpperCase();document.getElementById("progress").style.width=(pos/deck.length*100)+"%";document.getElementById("question").textContent=q.q;document.getElementById("feedback").classList.add("hidden");document.getElementById("nextBtn").disabled=true;document.getElementById("nextBtn").textContent=pos===deck.length-1?"Finish level →":"Continue →";let a=document.getElementById("answers");a.innerHTML="";q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i);a.appendChild(b)})}
+function answer(i){if(answered)return;answered=true;let q=deck[pos],ok=i===q.a;let buttons=[...document.getElementById("answers").children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});if(ok){beep(true);let points=10+Math.min(streak*2,10);xp+=points;earned+=points;correct++;streak++;best=Math.max(best,streak);document.getElementById("feedback").className="feedback";document.getElementById("feedback").innerHTML=`<b>Correct! +${points} XP ✨</b>${q.e}<div class="tip">💡 ${q.tip}</div>`}else{beep(false);lives=Math.max(0,lives-1);streak=0;document.getElementById("feedback").className="feedback bad";document.getElementById("feedback").innerHTML=`<b>Good try — the correct answer is ${String.fromCharCode(65+q.a)}.</b>${q.e}<div class="tip">💡 ${q.tip}</div>`}document.getElementById("feedback").classList.remove("hidden");document.getElementById("xp").textContent=xp;document.getElementById("streak").textContent=streak;document.getElementById("lives").textContent="♥".repeat(lives)+"♡".repeat(3-lives);document.getElementById("nextBtn").disabled=false;review.push({q:q.q,ok,ex:q.e,chosen:q.o[i],correct:q.o[q.a]})}
+function nextQuestion(){if(!answered)return;pos++;if(pos>=deck.length||lives===0){finishLevel();return}renderQuestion()}
+function finishLevel(){let total=deck.length,passed=correct>=Math.ceil(total*.6);if(!saved.done)saved.done={};if(!saved.done[subject])saved.done[subject]=[false,false,false];if(passed)saved.done[subject][level]=true;saved.xp=(saved.xp||0)+earned;if(dailyMode&&saved.dailyDone!==todayKey()&&passed){saved.xp+=20;saved.dailyDone=todayKey();earned+=20;}saved.best=Math.max(saved.best||0,best);persist();updateStats();show("finish");document.getElementById("finishIcon").textContent=passed?"🏆":"💪";document.getElementById("finishTitle").textContent=passed?"Level complete!":"Keep practising!";document.getElementById("finishXP").textContent="+"+earned+" XP";document.getElementById("finishText").textContent=passed?(level<2?"You passed this level. The next level is now unlocked!":"You mastered all levels in this subject. Fantastic work!"):"You need at least 60% correct to unlock the next level. Review the explanations and try again.";document.getElementById("finishCorrect").textContent=correct+"/"+total;document.getElementById("finishAccuracy").textContent=Math.round(correct/total*100)+"%";document.getElementById("finishStreak").textContent=best;document.getElementById("replayBtn").textContent="Replay level ↻";let r=document.getElementById("finishReview");r.innerHTML="<h3 style='margin:8px 0'>Learning review</h3>";review.forEach((x,i)=>{let a=document.createElement("article");a.innerHTML=`<b>${i+1}. ${x.q}</b><small style="display:block;margin:5px 0">${x.ok?"✓ Correct":"✗ Your answer: "+x.chosen+" · Correct: "+x.correct}</small><small>${x.ex}</small>`;r.appendChild(a)})}
+function goHome(){dailyMode=false;show("home");renderHome()}
+document.addEventListener("DOMContentLoaded",()=>{let pn=document.getElementById("playerName");if(pn)pn.addEventListener("change",()=>{saved.playerName=pn.value.trim().slice(0,22);persist()})});
+function leaveLevel(){if(confirm("Leave this level? Your current challenge score will not be added to your saved XP."))goHome()}
+function replayLevel(){startLevel()}
+renderHome();
+// Save player-name edits and keep all progress local to this browser.
+const nameField=document.getElementById('playerName');if(nameField)nameField.addEventListener('change',()=>{saved.playerName=nameField.value.trim().slice(0,22);persist()});
+</script>
+</body>
+</html>
